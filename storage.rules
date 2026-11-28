@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Deny everything by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.contentType.matches('image/.*')
+        && request.resource.size <= 5 * 1024 * 1024;
+    }
+
+    // Product, gallery, and hero photos uploaded by staff
+    match /products/{fileName} {
+      allow read: if true;
+      allow create, update: if isStaff() && isValidImageUpload();
+      allow delete: if isStaff();
+    }
+
+    match /gallery/{fileName} {
+      allow read: if true;
+      allow create, update: if isStaff() && isValidImageUpload();
+      allow delete: if isStaff();
+    }
+
+    match /hero/{fileName} {
+      allow read: if true;
+      allow create, update: if isStaff() && isValidImageUpload();
+      allow delete: if isStaff();
+    }
+
+    // Re-hosted Instagram & TikTok images (written only by Cloud Functions Admin SDK)
+    match /social/{allSocial=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

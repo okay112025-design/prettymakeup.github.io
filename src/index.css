@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pm-black: #0b0b0b;
+    --pm-gold: #c9a15b;
+    --pm-gold-dark: #a7803b;
+    --pm-gold-text: #8c6724;
+    --pm-white: #ffffff;
+    --pm-ink: #161514;
+    --pm-muted: #5d5a56;
+    --pm-surface: #efeeec;
+    --pm-line: #d9d5cf;
+    --pm-whatsapp: #1fa855;
+    --pm-whatsapp-hover: #178a44;
+  }
+
+  html {
+    font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--pm-ink);
+    background-color: var(--pm-white);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  /* Accessible keyboard focus ring */
+  *:focus-visible {
+    outline: 2px solid var(--pm-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-sans-body {
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 55%,
+    #5b5a58 82%,
+    #e7e6e3 100%
+  );
+}
+
+/* Dotted salon menu leader line */
+.menu-leader {
+  flex: 1 1 auto;
+  min-width: 16px;
+  border-bottom: 1px dotted #d9d5cf;
+  margin: 0 10px;
+  transform: translateY(-4px);
+}
+
+/* Hide scrollbars on horizontal gallery snap track while preserving keyboard/wheel scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
